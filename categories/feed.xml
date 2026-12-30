@@ -8,7 +8,7 @@
     <atom:link href="https://obedcanario.github.io/learning-sessions/categories/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Aristotle's Categories, read in full in plain English, one chapter per episode, with commentary that breaks each idea down to first principles.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 19:24:01 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 19:25:24 +0000</lastBuildDate>
     <itunes:author>Obed Canario</itunes:author>
     <itunes:owner><itunes:name>Obed Canario</itunes:name></itunes:owner>
     <itunes:image href="https://obedcanario.github.io/learning-sessions/categories/cover.jpg"/>
@@ -16,6 +16,20 @@
     <itunes:category text="Education"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>serial</itunes:type>
+    <item>
+      <title>Categories · 15 — What Does It Mean to Have?</title>
+      <description>You have a coat, a hand, some knowledge, and a house, and you don't have them all in the same way. The final chapter, with a look back at the whole book. Full chapter read, with commentary.</description>
+      <itunes:summary>You have a coat, a hand, some knowledge, and a house, and you don't have them all in the same way. The final chapter, with a look back at the whole book. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://obedcanario.github.io/learning-sessions/categories/episodes/categories-15-what-does-it-mean-to-have.mp3" length="3610920" type="audio/mpeg"/>
+      <link>https://obedcanario.github.io/learning-sessions/categories/</link>
+      <guid isPermaLink="false">3d52d0d0-db98-46c9-82ba-5e05b0bf27be</guid>
+      <pubDate>Wed, 30 Dec 2026 19:25:24 +0000</pubDate>
+      <itunes:duration>7:31</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>15</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Categories · 14 — Six Kinds of Change</title>
       <description>Growing is not the same as improving, and rest is not the only opposite of motion. Full chapter read, with commentary.</description>
