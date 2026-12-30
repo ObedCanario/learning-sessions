@@ -58,6 +58,7 @@ DEFAULT_STYLE = {
     "switch_pause": 1.6,      # pause when switching between host and quote voice
     "intro_pause": 1.0,
     "outro_pause": 2.0,
+    "quote_line_pause": 0.0,  # extra seconds of breath at a new line inside a source paragraph (0 = off; Azure only)
 }
 BITRATE = "64k"  # mono speech; ~0.5 MB per minute
 
@@ -235,6 +236,9 @@ def parse_script(body: str, style: dict) -> list[tuple]:
             continue
         is_quote = all(ln.lstrip().startswith(">") for ln in block.splitlines() if ln.strip())
         who = "quote" if is_quote else "host"
+        # optional: a new line inside a source paragraph = a breath for the reader (`quote_line_pause` extra seconds)
+        breaths = is_quote and style.get("quote_line_pause")
+        clean = (lambda s: "\n".join(filter(None, map(clean_markdown, s.split("\n"))))) if breaths else clean_markdown
         # "# Heading", or a paragraph that is all bold (a heading inside a source text)
         heading = block.startswith("#") or bool(
             re.fullmatch(r"\*\*[^*]+\*\*", re.sub(r"^\s*>\s?", "", block, flags=re.M).strip()))
@@ -242,12 +246,12 @@ def parse_script(body: str, style: dict) -> list[tuple]:
             block = block.lstrip("#").strip()
         pos = 0
         for m in PAUSE_RE.finditer(block):
-            chunk = clean_markdown(block[pos:m.start()])
+            chunk = clean(block[pos:m.start()])
             if chunk:
                 segs.append(("speech", chunk, who))
             segs.append(("pause", float(m.group(1) or 2)))
             pos = m.end()
-        chunk = clean_markdown(block[pos:])
+        chunk = clean(block[pos:])
         if chunk:
             segs.append(("speech", chunk, who))
         segs.append(("pause", style["section_pause"] if heading else style["paragraph_pause"]))
@@ -341,11 +345,16 @@ async def azure_request(method: str, path: str, creds: tuple[str, str], **kw) ->
             return await r.read()
 
 
-async def azure_save(text: str, out: Path, voice: str, rate: str, pitch: str, creds: tuple[str, str]) -> None:
+async def azure_save(text: str, out: Path, voice: str, rate: str, pitch: str, creds: tuple[str, str],
+                     breath: float = 0) -> None:
+    spoken = escape(text)
+    if breath:      # Azure adds these to the voice's own stop (about 1.2 s after a full stop)
+        spoken = re.sub(r"\.\.\. (?=\S)", ",<break time='250ms'/> ", spoken)      # "So... this" = about 0.6 s
+        spoken = spoken.replace("\n", f"<break time='{int(breath * 1000)}ms'/>")
     # Same SSML and output format that edge-tts sends, so settings mean the same thing on both services.
     ssml = ("<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-US'>"
             f"<voice name='{voice}'><prosody pitch='{pitch}' rate='{rate}' volume='+0%'>"
-            f"{escape(text)}</prosody></voice></speak>")
+            + spoken + "</prosody></voice></speak>")
     azure_budget(len(ssml))     # counted before sending, retries and markup included: errs on the high side
     out.write_bytes(await azure_request("POST", "v1", creds, data=ssml.encode(), headers={
         "Content-Type": "application/ssml+xml",
@@ -379,14 +388,14 @@ def resolve_voices(voices: set[str]) -> dict[str, tuple[str, str] | None]:
 
 
 async def tts(text: str, out: Path, voice: str, rate: str, pitch: str,
-              azure: tuple[str, str] | None = None) -> None:
+              azure: tuple[str, str] | None = None, breath: float = 0) -> None:
     # The free service sometimes drops requests at random (seen 2026-12-30), so keep asking for the same voice.
     # Azure gets fewer tries because every try counts toward the monthly cap.
     retries = 4 if azure else 15
     for attempt in range(retries):
         try:
             if azure:
-                await azure_save(text, out, voice, rate, pitch, azure)
+                await azure_save(text, out, voice, rate, pitch, azure, breath)
             else:
                 await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(str(out))
             if out.exists() and out.stat().st_size > 0:
@@ -451,12 +460,16 @@ def render_audio(body: str, style: dict, out_mp3: Path, title: str, author: str)
             _, text, who = s
             p = "quote_" if who == "quote" else ""
             say, voice = say_fix(text, who), style[p + "voice"]
-            settings = (say, voice, style[p + "rate"], style[p + "pitch"], bool(source[voice]))
+            breath = float(style.get("quote_line_pause") or 0) if who == "quote" else 0
+            if "\n" in say and not source[voice]:
+                sys.exit("`quote_line_pause` needs a reader voice from Azure: the free service ignores breaks.")
+            settings = (say, voice, style[p + "rate"], style[p + "pitch"], bool(source[voice]), breath)
             mp3 = PARTS / (hashlib.sha256(repr(settings).encode()).hexdigest() + ".mp3")
             parts.append(mp3)
             if not mp3.exists():      # already there = recorded by an earlier run that stopped halfway
                 fresh = td / f"{i:04d}.mp3"
-                asyncio.run(tts(say, fresh, voice, settings[2], settings[3], azure=source[voice]))
+                asyncio.run(tts(say, fresh, voice, settings[2], settings[3], azure=source[voice],
+                                breath=breath))
                 shutil.move(fresh, mp3)
             run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-ar", "24000", "-ac", "1",
                  "-c:a", "pcm_s16le", str(wav)])

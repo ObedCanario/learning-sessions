@@ -23,6 +23,8 @@ Each show is its own Apple Podcasts subscription with its own feed:
   The user said (2026-12-30) not to start the books yet: write no more scripts and record no more chapters until they say so.
   Books I, VI, IX and XII in plain English in `sources/metaphysics-<n>.md` (from Ross, book-study procedure).
   New works get their own show like this one.
+  On trial: `styles/rohn-study-breath.md`, a slower reader (-16%) with a 2-second breath between thoughts, from the user's Deepstash videos.
+  Samples only until the user approves it by ear; the other shows keep `rohn-study`.
   Feed once published: https://obedcanario.github.io/learning-sessions/metaphysics/feed.xml
 
 Use `./pod --show <folder> ...` for any show other than the root one.
