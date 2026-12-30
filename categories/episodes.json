@@ -96,5 +96,19 @@
     "version": 1,
     "season": 1,
     "episode": 7
+  },
+  {
+    "slug": "categories-08-what-is-it-like",
+    "title": "Categories · 8 — What Is It Like?",
+    "description": "The difference between a passing mood and a settled habit, a natural gift and a learned skill, and what it really means for two things to be alike. Full chapter read, with commentary.",
+    "style": "rohn-study-breath",
+    "file": "categories-08-what-is-it-like.mp3",
+    "bytes": 13488527,
+    "duration": "28:06",
+    "guid": "407676b0-b19b-4899-bf07-50ef80c54c4e",
+    "published": "2026-12-30T19:21:09+00:00",
+    "version": 1,
+    "season": 1,
+    "episode": 8
   }
 ]
