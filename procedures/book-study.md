@@ -119,6 +119,36 @@ then go through again for the metaphors, references, and sentence order.
 | temperance | temperance, "which means self-control with pleasures" |
 | self-indulgence | self-indulgence, "which means overdoing pleasures" |
 
+**Metaphysics word list** (Books I, VI, IX, XII):
+
+| Ross | Our word |
+|---|---|
+| Wisdom | wisdom |
+| art / artist | skill / skilled person ("art" only in "mathematical arts") |
+| substance | substance, with a note at first use in each book: a thing that exists in its own right, like a person or a horse |
+| essence, substantial reality, the "what" | essence, or what a thing (really) is |
+| matter, substratum | matter, or the stuff (thing) underneath |
+| Forms / Ideas | Forms / Ideas (capital letters; the same thing) |
+| participation / imitation | sharing / imitating |
+| source of movement, moving cause | what starts the movement |
+| final cause, that for the sake of which | purpose, or end |
+| principle, originative source | principle, or starting point, or source |
+| potency, potentially | potential, potentially (or "power" when it's a doer's power) |
+| actuality, complete reality | the actual, actuality, fully real |
+| accidental | by accident, accidental: what a thing just happens to be |
+| qua X | just as X; "seen as something else" for "qua other" |
+| being qua being | being, just as being |
+| contrary / privation | contrary or opposite / the lack of it |
+| sensible things | the things we (can) sense |
+| the infinite, the unlimited / the dyad | the unlimited (or infinite) / the pair |
+| the intermediates | the things in between |
+| theoretical, practical, productive science | science that aims at understanding, at doing, at making |
+| natural science, physics / natural philosophers | the science of nature / philosophers of nature |
+| incommensurable diagonal | the diagonal can't be measured by the side |
+
+In Book I chapter 9, "we" means "we followers of Plato". The MIT text has typos and dropped words in all four books: compare Books I and VI with the
+1908 edition on Wikisource, and correct the others only where the argument makes the right word certain (IX.4 says "impossible" where the proof needs "possible").
+
 Not settled yet: liberality, magnificence, and pride (Book IV), and justice terms (Book V). Book VII is mostly about continence, so check the
 willpower wording there before writing. Tell the user which words you chose.
 
@@ -228,6 +258,8 @@ as in Physics II.3. For new books follow Book III unless the user asks otherwise
 5. Check that the live feed has the right number of episodes and one MP3 loads. Offer finished chapters as MP3s if the user wants to start early.
 6. Report a table (episode, title, length), the reading-ease ranges, anything uncertain in the plain-English text, and the feed URL.
 
-**Numbering:** season = book number, episode = chapter. **Seasons 2 and 3 are in use** (Physics II is season 2, Ethics III is season 3), so Ethics I and IV–X
-are free, but **Ethics II would mix with Physics II**. Agree a new numbering with the user before publishing it, or any other work whose book number is taken.
+**Numbering:** one show per work, season = book number, episode = chapter. A book can be published in any order and gaps are fine
+(Metaphysics starts with seasons 1, 6, 9 and 12). Slug: `<work>-<book>-<chapter>-<short-title>`, title: `Metaphysics I · 1 — <Title>`.
+The older `aristotle/` show mixes Physics II (season 2) and Ethics III (season 3) and stays as it is. Before adding Ethics II or any other Ethics book,
+ask the user whether the Ethics should get its own show too.
 Another author gets a new show with its own cover (see CLAUDE.md).

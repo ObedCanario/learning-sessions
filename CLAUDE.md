@@ -19,6 +19,11 @@ Each show is its own Apple Podcasts subscription with its own feed:
   Episodes use hooks and open loops (a cold-open teaser paid off later), and the series stays under an hour.
   The commentary uses this podcast tool as a running "lab" example; keep its facts true to the code.
 
+- `metaphysics/` = **Metaphysics** (serial; season = book number, episode = chapter): prepared, not published yet.
+  Books I, VI, IX and XII in plain English in `sources/metaphysics-<n>.md` (from Ross, book-study procedure).
+  New works get their own show like this one.
+  Feed once published: https://obedcanario.github.io/learning-sessions/metaphysics/feed.xml
+
 Use `./pod --show <folder> ...` for any show other than the root one.
 New show: `./pod new-show <folder> --title "Title" [--serial]`, then
 `.venv/bin/python make_cover.py <folder> --subtitle "..." [--colors R,G,B:R,G,B]` (give each show its own colors).
