@@ -8,7 +8,7 @@
     <atom:link href="https://obedcanario.github.io/learning-sessions/categories/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Aristotle's Categories, read in full in plain English, one chapter per episode, with commentary that breaks each idea down to first principles.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 19:22:49 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 19:23:06 +0000</lastBuildDate>
     <itunes:author>Obed Canario</itunes:author>
     <itunes:owner><itunes:name>Obed Canario</itunes:name></itunes:owner>
     <itunes:image href="https://obedcanario.github.io/learning-sessions/categories/cover.jpg"/>
@@ -16,6 +16,20 @@
     <itunes:category text="Education"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>serial</itunes:type>
+    <item>
+      <title>Categories · 11 — When the Opposite of Bad Is Also Bad</title>
+      <description>Too little is bad, and its opposite, too much, is bad as well. A short chapter with a large idea about the middle. Full chapter read, with commentary.</description>
+      <itunes:summary>Too little is bad, and its opposite, too much, is bad as well. A short chapter with a large idea about the middle. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://obedcanario.github.io/learning-sessions/categories/episodes/categories-11-more-about-contraries.mp3" length="3600909" type="audio/mpeg"/>
+      <link>https://obedcanario.github.io/learning-sessions/categories/</link>
+      <guid isPermaLink="false">cc0f26c9-10b6-4856-9d94-97c811258bf5</guid>
+      <pubDate>Wed, 30 Dec 2026 19:23:06 +0000</pubDate>
+      <itunes:duration>7:30</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>11</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Categories · 10 — Four Ways to Be Opposite</title>
       <description>Double and half, good and bad, sight and blindness, yes and no. They're all opposites, and they don't all work the same way. Full chapter read, with commentary.</description>

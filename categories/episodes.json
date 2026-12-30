@@ -138,5 +138,19 @@
     "version": 1,
     "season": 1,
     "episode": 10
+  },
+  {
+    "slug": "categories-11-more-about-contraries",
+    "title": "Categories · 11 — When the Opposite of Bad Is Also Bad",
+    "description": "Too little is bad, and its opposite, too much, is bad as well. A short chapter with a large idea about the middle. Full chapter read, with commentary.",
+    "style": "rohn-study-breath",
+    "file": "categories-11-more-about-contraries.mp3",
+    "bytes": 3600909,
+    "duration": "7:30",
+    "guid": "cc0f26c9-10b6-4856-9d94-97c811258bf5",
+    "published": "2026-12-30T19:23:06+00:00",
+    "version": 1,
+    "season": 1,
+    "episode": 11
   }
 ]
