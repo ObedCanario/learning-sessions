@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Categories</title>
+    <link>https://github.com/ObedCanario/learning-sessions</link>
+    <atom:link href="https://raw.githubusercontent.com/ObedCanario/learning-sessions/main/categories/feed-direct.xml" rel="self" type="application/rss+xml"/>
+    <description>Aristotle's Categories, read in full in plain English, one chapter per episode, with commentary that breaks each idea down to first principles.</description>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 30 Dec 2026 19:25:24 +0000</lastBuildDate>
+    <itunes:author>Obed Canario</itunes:author>
+    <itunes:owner><itunes:name>Obed Canario</itunes:name></itunes:owner>
+    <itunes:image href="https://raw.githubusercontent.com/ObedCanario/learning-sessions/main/categories/cover.jpg"/>
+    <image><url>https://raw.githubusercontent.com/ObedCanario/learning-sessions/main/categories/cover.jpg</url><title>Categories</title><link>https://github.com/ObedCanario/learning-sessions</link></image>
+    <itunes:category text="Education"/>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>serial</itunes:type>
+    <item>
+      <title>Categories · 15 — What Does It Mean to Have?</title>
+      <description>You have a coat, a hand, some knowledge, and a house, and you don't have them all in the same way. The final chapter, with a look back at the whole book. Full chapter read, with commentary.</description>
+      <itunes:summary>You have a coat, a hand, some knowledge, and a house, and you don't have them all in the same way. The final chapter, with a look back at the whole book. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://raw.githubusercontent.com/ObedCanario/learning-sessions/main/categories/episodes/categories-15-what-does-it-mean-to-have.mp3" length="3610920" type="audio/mpeg"/>
+      <link>https://github.com/ObedCanario/learning-sessions</link>
+      <guid isPermaLink="false">3d52d0d0-db98-46c9-82ba-5e05b0bf27be</guid>
+      <pubDate>Wed, 30 Dec 2026 19:25:24 +0000</pubDate>
+      <itunes:duration>7:31</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>15</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Categories · 14 — Six Kinds of Change</title>
+      <description>Growing is not the same as improving, and rest is not the only opposite of motion. Full chapter read, with commentary.</description>
+      <itunes:summary>Growing is not the same as improving, and rest is not the only opposite of motion. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://raw.githubusercontent.com/ObedCanario/learning-sessions/main/categories/episodes/categories-14-six-kinds-of-change.mp3" length="4224261" type="audio/mpeg"/>
+      <link>https://github.com/ObedCanario/learning-sessions</link>
+      <guid isPermaLink="false">4587b80f-fbdd-494a-aeb8-0bc70d661c68</guid>
+      <pubDate>Wed, 30 Dec 2026 19:24:01 +0000</pubDate>
+      <itunes:duration>8:48</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>14</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Categories · 13 — What Goes Together?</title>
+      <description>Things can arrive at the same moment, or need each other so completely that neither one comes first. Full chapter read, with commentary.</description>
+      <itunes:summary>Things can arrive at the same moment, or need each other so completely that neither one comes first. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://raw.githubusercontent.com/ObedCanario/learning-sessions/main/categories/episodes/categories-13-what-goes-together.mp3" length="3667121" type="audio/mpeg"/>
+      <link>https://github.com/ObedCanario/learning-sessions</link>
+      <guid isPermaLink="false">f85bf412-2a18-4231-8c0d-eb29bcaa70db</guid>
+      <pubDate>Wed, 30 Dec 2026 19:23:42 +0000</pubDate>
+      <itunes:duration>7:38</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>13</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Categories · 12 — What Comes First?</title>
+      <description>First in time, first in importance, first in line. Aristotle finds five ways that one thing can come before another. Full chapter read, with commentary.</description>
+      <itunes:summary>First in time, first in importance, first in line. Aristotle finds five ways that one thing can come before another. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://raw.githubusercontent.com/ObedCanario/learning-sessions/main/categories/episodes/categories-12-what-comes-first.mp3" length="4088629" type="audio/mpeg"/>
+      <link>https://github.com/ObedCanario/learning-sessions</link>
+      <guid isPermaLink="false">ac7f4116-5cd8-4b1d-9ed8-f777f54a630d</guid>
+      <pubDate>Wed, 30 Dec 2026 19:23:25 +0000</pubDate>
+      <itunes:duration>8:31</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>12</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Categories · 11 — When the Opposite of Bad Is Also Bad</title>
+      <description>Too little is bad, and its opposite, too much, is bad as well. A short chapter with a large idea about the middle. Full chapter read, with commentary.</description>
+      <itunes:summary>Too little is bad, and its opposite, too much, is bad as well. A short chapter with a large idea about the middle. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://raw.githubusercontent.com/ObedCanario/learning-sessions/main/categories/episodes/categories-11-more-about-contraries.mp3" length="3600909" type="audio/mpeg"/>
+      <link>https://github.com/ObedCanario/learning-sessions</link>
+      <guid isPermaLink="false">cc0f26c9-10b6-4856-9d94-97c811258bf5</guid>
+      <pubDate>Wed, 30 Dec 2026 19:23:06 +0000</pubDate>
+      <itunes:duration>7:30</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>11</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Categories · 10 — Four Ways to Be Opposite</title>
+      <description>Double and half, good and bad, sight and blindness, yes and no. They're all opposites, and they don't all work the same way. Full chapter read, with commentary.</description>
+      <itunes:summary>Double and half, good and bad, sight and blindness, yes and no. They're all opposites, and they don't all work the same way. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://raw.githubusercontent.com/ObedCanario/learning-sessions/main/categories/episodes/categories-10-four-ways-to-be-opposite.mp3" length="12567781" type="audio/mpeg"/>
+      <link>https://github.com/ObedCanario/learning-sessions</link>
+      <guid isPermaLink="false">601c8f63-d65e-44c8-8ab3-9e85c45d20e4</guid>
+      <pubDate>Wed, 30 Dec 2026 19:22:49 +0000</pubDate>
+      <itunes:duration>26:11</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>10</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Categories · 9 — Doing, Being Acted On, and the Rest</title>
+      <description>Aristotle finishes the list of ten in three short paragraphs, and shows what a good teacher leaves out. Full chapter read, with commentary.</description>
+      <itunes:summary>Aristotle finishes the list of ten in three short paragraphs, and shows what a good teacher leaves out. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://raw.githubusercontent.com/ObedCanario/learning-sessions/main/categories/episodes/categories-09-doing-and-being-acted-on.mp3" length="2590489" type="audio/mpeg"/>
+      <link>https://github.com/ObedCanario/learning-sessions</link>
+      <guid isPermaLink="false">65583c62-3680-488a-bc19-6efb8440a613</guid>
+      <pubDate>Wed, 30 Dec 2026 19:21:58 +0000</pubDate>
+      <itunes:duration>5:24</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>9</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Categories · 8 — What Is It Like?</title>
+      <description>The difference between a passing mood and a settled habit, a natural gift and a learned skill, and what it really means for two things to be alike. Full chapter read, with commentary.</description>
+      <itunes:summary>The difference between a passing mood and a settled habit, a natural gift and a learned skill, and what it really means for two things to be alike. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://raw.githubusercontent.com/ObedCanario/learning-sessions/main/categories/episodes/categories-08-what-is-it-like.mp3" length="13488527" type="audio/mpeg"/>
+      <link>https://github.com/ObedCanario/learning-sessions</link>
+      <guid isPermaLink="false">407676b0-b19b-4899-bf07-50ef80c54c4e</guid>
+      <pubDate>Wed, 30 Dec 2026 19:21:09 +0000</pubDate>
+      <itunes:duration>28:06</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>8</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Categories · 7 — Things That Point to Something Else</title>
+      <description>There is no double without a half, and no parent without a child. How to name both sides of a relationship exactly, and which side existed first. Full chapter read, with commentary.</description>
+      <itunes:summary>There is no double without a half, and no parent without a child. How to name both sides of a relationship exactly, and which side existed first. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://raw.githubusercontent.com/ObedCanario/learning-sessions/main/categories/episodes/categories-07-things-that-point.mp3" length="13209160" type="audio/mpeg"/>
+      <link>https://github.com/ObedCanario/learning-sessions</link>
+      <guid isPermaLink="false">762c64ed-6948-4ac0-9232-ce44961f1706</guid>
+      <pubDate>Wed, 30 Dec 2026 19:20:14 +0000</pubDate>
+      <itunes:duration>27:31</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>7</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Categories · 6 — How Much?</title>
+      <description>Why a mountain can be small and a grain of millet can be large, and why time runs on without a gap while numbers come in pieces. Full chapter read, with commentary.</description>
+      <itunes:summary>Why a mountain can be small and a grain of millet can be large, and why time runs on without a gap while numbers come in pieces. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://raw.githubusercontent.com/ObedCanario/learning-sessions/main/categories/episodes/categories-06-how-much.mp3" length="10427380" type="audio/mpeg"/>
+      <link>https://github.com/ObedCanario/learning-sessions</link>
+      <guid isPermaLink="false">0fc0197e-c7fd-4efc-9313-842543531195</guid>
+      <pubDate>Wed, 30 Dec 2026 18:54:48 +0000</pubDate>
+      <itunes:duration>21:43</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>6</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Categories · 5 — What Holds Everything Else Up</title>
+      <description>Which things are the most real? Aristotle's answer is this person and that horse, and the one ability that nothing else in the world has. Full chapter read, with commentary.</description>
+      <itunes:summary>Which things are the most real? Aristotle's answer is this person and that horse, and the one ability that nothing else in the world has. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://raw.githubusercontent.com/ObedCanario/learning-sessions/main/categories/episodes/categories-05-what-holds-everything-up.mp3" length="14728638" type="audio/mpeg"/>
+      <link>https://github.com/ObedCanario/learning-sessions</link>
+      <guid isPermaLink="false">134178d1-cee6-4588-a3b3-7eb833be14fb</guid>
+      <pubDate>Wed, 30 Dec 2026 18:52:10 +0000</pubDate>
+      <itunes:duration>30:41</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>5</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Categories · 4 — The Ten Categories</title>
+      <description>The famous list. Ten questions you can ask about anything, and the reason a single word is never true or false. Full chapter read, with commentary.</description>
+      <itunes:summary>The famous list. Ten questions you can ask about anything, and the reason a single word is never true or false. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://raw.githubusercontent.com/ObedCanario/learning-sessions/main/categories/episodes/categories-04-ten-categories.mp3" length="3497426" type="audio/mpeg"/>
+      <link>https://github.com/ObedCanario/learning-sessions</link>
+      <guid isPermaLink="false">89257a95-9a10-4152-b591-3966e3c9236f</guid>
+      <pubDate>Wed, 30 Dec 2026 18:50:22 +0000</pubDate>
+      <itunes:duration>7:17</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>4</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Categories · 3 — What Is True of the Kind Is True of You</title>
+      <description>Why a fact about animals is automatically a fact about you, and why different families of things need different dividing lines. Full chapter read, with commentary.</description>
+      <itunes:summary>Why a fact about animals is automatically a fact about you, and why different families of things need different dividing lines. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://raw.githubusercontent.com/ObedCanario/learning-sessions/main/categories/episodes/categories-03-true-of-the-kind.mp3" length="2771682" type="audio/mpeg"/>
+      <link>https://github.com/ObedCanario/learning-sessions</link>
+      <guid isPermaLink="false">e85e3bd4-285b-46b9-9c43-2c3ab248036a</guid>
+      <pubDate>Wed, 30 Dec 2026 18:50:05 +0000</pubDate>
+      <itunes:duration>5:46</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>3</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Categories · 2 — Said of a Thing, or In a Thing</title>
+      <description>With only two questions, Aristotle sorts everything that exists into four groups. Full chapter read, with commentary.</description>
+      <itunes:summary>With only two questions, Aristotle sorts everything that exists into four groups. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://raw.githubusercontent.com/ObedCanario/learning-sessions/main/categories/episodes/categories-02-said-of-or-in.mp3" length="3363285" type="audio/mpeg"/>
+      <link>https://github.com/ObedCanario/learning-sessions</link>
+      <guid isPermaLink="false">4c243c74-efdf-41bd-b984-6b8c710cbb83</guid>
+      <pubDate>Wed, 30 Dec 2026 18:49:51 +0000</pubDate>
+      <itunes:duration>7:00</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>2</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Categories · 1 — Same Word, Same Meaning?</title>
+      <description>Two people can use the same word and mean completely different things. Aristotle opens with three ways that things share a name. Full chapter read, with commentary.</description>
+      <itunes:summary>Two people can use the same word and mean completely different things. Aristotle opens with three ways that things share a name. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://raw.githubusercontent.com/ObedCanario/learning-sessions/main/categories/episodes/categories-01-same-word-same-meaning.mp3" length="2761830" type="audio/mpeg"/>
+      <link>https://github.com/ObedCanario/learning-sessions</link>
+      <guid isPermaLink="false">24624212-c850-4f1e-872a-7905ea406e2e</guid>
+      <pubDate>Wed, 30 Dec 2026 18:47:22 +0000</pubDate>
+      <itunes:duration>5:45</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>1</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+  </channel>
+</rss>
