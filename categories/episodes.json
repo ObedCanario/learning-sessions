@@ -54,5 +54,19 @@
     "version": 1,
     "season": 1,
     "episode": 4
+  },
+  {
+    "slug": "categories-05-what-holds-everything-up",
+    "title": "Categories · 5 — What Holds Everything Else Up",
+    "description": "Which things are the most real? Aristotle's answer is this person and that horse, and the one ability that nothing else in the world has. Full chapter read, with commentary.",
+    "style": "rohn-study-breath",
+    "file": "categories-05-what-holds-everything-up.mp3",
+    "bytes": 14728638,
+    "duration": "30:41",
+    "guid": "134178d1-cee6-4588-a3b3-7eb833be14fb",
+    "published": "2026-12-30T18:52:10+00:00",
+    "version": 1,
+    "season": 1,
+    "episode": 5
   }
 ]

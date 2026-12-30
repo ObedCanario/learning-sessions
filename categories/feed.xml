@@ -8,7 +8,7 @@
     <atom:link href="https://obedcanario.github.io/learning-sessions/categories/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Aristotle's Categories, read in full in plain English, one chapter per episode, with commentary that breaks each idea down to first principles.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 18:50:22 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 18:52:10 +0000</lastBuildDate>
     <itunes:author>Obed Canario</itunes:author>
     <itunes:owner><itunes:name>Obed Canario</itunes:name></itunes:owner>
     <itunes:image href="https://obedcanario.github.io/learning-sessions/categories/cover.jpg"/>
@@ -16,6 +16,20 @@
     <itunes:category text="Education"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>serial</itunes:type>
+    <item>
+      <title>Categories · 5 — What Holds Everything Else Up</title>
+      <description>Which things are the most real? Aristotle's answer is this person and that horse, and the one ability that nothing else in the world has. Full chapter read, with commentary.</description>
+      <itunes:summary>Which things are the most real? Aristotle's answer is this person and that horse, and the one ability that nothing else in the world has. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://obedcanario.github.io/learning-sessions/categories/episodes/categories-05-what-holds-everything-up.mp3" length="14728638" type="audio/mpeg"/>
+      <link>https://obedcanario.github.io/learning-sessions/categories/</link>
+      <guid isPermaLink="false">134178d1-cee6-4588-a3b3-7eb833be14fb</guid>
+      <pubDate>Wed, 30 Dec 2026 18:52:10 +0000</pubDate>
+      <itunes:duration>30:41</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>5</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Categories · 4 — The Ten Categories</title>
       <description>The famous list. Ten questions you can ask about anything, and the reason a single word is never true or false. Full chapter read, with commentary.</description>
