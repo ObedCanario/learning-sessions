@@ -76,6 +76,8 @@ only), `check <scripts>` (includes + readability).
   The user wants this **free forever**: Azure resource `podcast-tts-f0-7k2q` must stay on tier Free F0, and `podcast.py`
   stops at 400,000 Azure characters a month (`AZURE_MONTHLY_CAP`). Don't raise the cap or change the tier.
   Set up and verified 2026-12-30: Ryan via Azure matches the published S2 E1 reader (same 22.26 s paragraph, near-identical timbre).
+  The host is the same voice and settings too, but Andrew Multilingual's timing varies slightly from take to take (1-2% in length,
+  also between two Azure takes), so a small difference from a published episode is normal. Azure is no closer; keep him on the free service.
 - Setup: `python3 -m venv .venv && .venv/bin/pip install edge-tts pillow textstat` (needs ffmpeg)
 - Audio is 64 kbps mono (~0.5 MB/min). The GitHub Pages site limit is ~1 GB, so watch total size.
 
