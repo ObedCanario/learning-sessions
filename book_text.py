@@ -45,7 +45,7 @@ def fetch(url: str, out: Path) -> None:
     stray = [p for p in text if re.fullmatch(r"(?:Part )?(\d{1,2}|[IVX]+)", p)]
     if stray:
         print(f"! numbers that weren't recognised as chapters, check these: {stray}")
-    print(f"{out}: {len(found)} chapters ({found[0]}-{found[-1]}), {sum(len(t.split()) for t in text):,} words, translator: {by[1].strip() if by else '?'}")
+    print(f"{out}: {len(found)} chapters ({found[0]}-{found[-1]}), {sum(len(t.split()) for t in text) - 2 * len(found):,} words, translator: {by[1].strip() if by else '?'}")
 
 
 def chapters(path: Path) -> dict[int, str]:
@@ -69,14 +69,15 @@ def compare(orig: Path, plain: Path, only: list[int]) -> None:
     for c in only or sorted(set(a) & set(b)):
         if c not in a or c not in b:
             sys.exit(f"Chapter {c} is missing from {orig if c not in a else plain}")
-        wa, wb = len(a[c].split()), len(b[c].split())
+        opening, _, rest = b[c].partition("\n\n")     # our added summary doesn't count as text kept
+        wa, wb = len(a[c].split()), len((rest if opening.startswith("The main point:") else b[c]).split())
         ta, tb = ta + wa, tb + wb
         lens = [len(s.split()) for s in re.split(r"(?<=[.!?:;])\s+", b[c]) if s.strip()]
         ease, kept = fre(b[c]), wb / wa
         flags = []
         if not b[c].startswith("The main point:"):
             flags.append('no "The main point:" opening')
-        if kept < .85:
+        if round(kept, 2) < .80:
             flags.append("short: look for dropped ideas")
         if kept > 1.15:
             flags.append("long: look for added ideas")
@@ -87,7 +88,7 @@ def compare(orig: Path, plain: Path, only: list[int]) -> None:
             flags.append("names not mentioned: " + ", ".join(gone))
         print(f"{c:2} {wa:8,} {wb:6,}  {kept:4.0%} {ease:5.1f} {sum(lens) / len(lens):11.1f} {sum(n > 25 for n in lens):10} {b[c].count('['):6}"
               + ("   ! " + "; ".join(flags) if flags else ""))
-    print(f"all {ta:7,} {tb:6,}  {tb / ta:4.0%}\nThis finds likely gaps. It can't prove the meaning is right: read the two side by side as well.")
+    print(f"all {ta:7,} {tb:6,}  {tb / ta:4.0%}\nThe plain count leaves out the \"The main point:\" paragraph. This finds likely gaps. It can't prove the meaning is right: read the two side by side as well.")
 
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

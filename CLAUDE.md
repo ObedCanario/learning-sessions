@@ -34,7 +34,8 @@ When the user says "album", make or reuse a show. Use seasons for books or parts
 
 ## When the user wants a text kept intact (book read in full + commentary)
 Follow `procedures/book-study.md` (golden sample: Ethics III). It covers turning the book into plain English, analogies,
-commentary, checks, and publishing. Don't redo the Ethics III episodes. In short:
+commentary, checks, and publishing, and quotes the user's original prompts. `book_text.py` fetches the original translation and compares a
+plain-English version with it. Don't redo the Ethics III episodes. In short:
 
 Use `styles/rohn-study.md`. Save the source verbatim to `<show>/sources/<name>.md` with
 `Chapter N: Title` lines. One script per chapter, with front matter

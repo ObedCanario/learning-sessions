@@ -27,7 +27,8 @@ Style `rohn-study` already sets these:
 If the tool says STOPPED, tell the user. Don't work around it.
 
 ## The user's own prompts (exact words, typos included)
-These are the requests that produced Book III. They are the standard to meet. Where a rule below seems to conflict with them, the prompts win.
+These are the requests that produced Book III. They are the standard to meet, and they win over
+the rules below, **with one exception: the reader's reading level is 72–87, not 60–70** (the user's later decision, explained under the prompts).
 
 **Plain English, first pass** (2026-11-24, sent with the original translation):
 > Change the feasibility score of this to 60-70, send it here in this chat so I can use the audio function and hear you read it aloud. Do not lose a drop of meaning
@@ -68,8 +69,8 @@ Work one chapter at a time with the original open, paragraph by paragraph. Do bo
 then go through again for the metaphors, references, and sentence order.
 
 **Keep it complete**
-- Keep every claim, argument, example, objection, and conclusion. This is a rewrite, not a summary. Book III kept 91% of
-  the original's word count, and every chapter kept 86% or more.
+- Keep every claim, argument, example, objection, and conclusion. This is a rewrite, not a summary. Not counting
+  "The main point:" paragraphs, Book III is 88% as long as the original, and each chapter is between 80% and 99%.
 - Keep the **paragraphs** in the author's order. **Within** a paragraph, reorder freely: the point first, then the reason, then the example.
 - Split long paragraphs. One paragraph makes one step of the argument.
 - Add no ideas, opinions, or conclusions. Keep the author's hedges ("probably", "it seems", "some people say").
@@ -82,8 +83,9 @@ then go through again for the metaphors, references, and sentence order.
 - Turn abstract nouns into people doing things. Ask the question before the answer: "What counts as forced?"
 - Signpost the turns: "Now comes a harder case." "Here's why." "But if that were true..." "So, as we said..."
 - For a numbered or dense list, name each item: "First: the citizen soldier." "Sight:" "Hearing:" "Smell:"
-- When a term matters, keep it, define it on first use, and use the same word every time
-  ("temperance, which means self-control with pleasures").
+- When a term matters, define it on first use and use the same word every time, across books. Follow the word list below.
+- Say "person" rather than "man" for people in general. Use "they", or "he" where a passage follows one imagined character.
+- An argument the author puts in someone's mouth can become a short quote ("Some people might say: ..."), if it says only what the original says.
 - No emoji, arrows, tables, or symbols. Everything has to work by ear.
 
 **How Book III did it** (original → plain):
@@ -98,6 +100,28 @@ then go through again for the metaphors, references, and sentence order.
 | Poetry into plain speech | "Afraid was Tydeides, and fled from my face." | "Diomedes was scared and ran from me." |
 | Verdict into plain words | "Is not this absurd, when one and the same thing is the cause?" | "That's silly, since the same cause leads to both." |
 
+**Word list** (what Book III settled on; add to it with each new book so the terms never drift):
+
+| Ross | Our word |
+|---|---|
+| voluntary / involuntary | willing / unwilling ("non-willing" when there is no regret) |
+| state of character | character, or character trait |
+| the mean | the middle, or middle point |
+| base / noble | shameful (or bad) / noble |
+| good man | good person |
+| appetite | desire, or craving |
+| passion (the angry kind) / passions | rage / feelings |
+| deliberation | thinking it over, thinking it through |
+| rational principle, the rule | reason, or good reasoning |
+| particulars | the specific facts |
+| continent / incontinent | having strong willpower / weak willpower |
+| rash | reckless |
+| temperance | temperance, "which means self-control with pleasures" |
+| self-indulgence | self-indulgence, "which means overdoing pleasures" |
+
+Not settled yet: liberality, magnificence, and pride (Book IV), and justice terms (Book V). Book VII is mostly about continence, so check the
+willpower wording there before writing. Tell the user which words you chose.
+
 **Analogies in the reader's text: only the author's own**
 - Keep every image and example the author gives, and make it easy to picture. A few words saying what a thing is ("a light, harmless stone") are fine.
 - Put background facts about names, myths, and customs in a short **[bracketed note]** right after them. Book III has 7 in the whole book.
@@ -108,8 +132,9 @@ then go through again for the metaphors, references, and sentence order.
   what the author said and what we added.
 
 **Check it against the original**
-1. Run `.venv/bin/python book_text.py compare <original> <plain>`. It shows how much was kept, the reading ease, long sentences, and
-   any name that disappeared. Look into every `!`. A replaced name can be fine (Tydeides became Diomedes).
+1. Run `.venv/bin/python book_text.py compare <original> <plain>`, with `--chapter 4` to check one chapter while you work.
+   It shows how much was kept, the reading ease, long sentences, and any name that disappeared. Look into every `!`. A replaced name can be fine (Tydeides became Diomedes), and so can a
+   short chapter (Book III's 9 and 12 are about 80% and lose nothing), but only after you've read it against the original.
 2. Then compare the meaning, which no tool here can do. List every claim in the original, find each one in the plain version, and
    then go the other way: every plain sentence must come from the original or be in brackets. Look hardest at who did what, negatives,
    "always" against "usually", and comparisons. For a whole book, give this to a fresh agent that didn't write the text.
@@ -117,8 +142,17 @@ then go through again for the metaphors, references, and sentence order.
 
 `./pod check` doesn't do this. INTACT only proves the episode reads our text in full, not that our text is faithful to the book.
 
-Save it as `<show>/sources/<work>-<book>.md`, for example `aristotle/sources/ethics-4.md`. Put the translator and URL on lines starting with `#` above
-Chapter 1, and a blank line between paragraphs.
+Save it as `<show>/sources/<work>-<book>.md`, for example `aristotle/sources/ethics-4.md`. Leave a blank line between paragraphs, and start the file like this
+(the tools skip the `#` lines):
+```
+# Plain-English version of Aristotle, Nicomachean Ethics, Book IV
+# Made from the translation by W. D. Ross
+# Original: https://classics.mit.edu/Aristotle/nicomachaen.4.iv.html
+
+Chapter 1: Short plain title
+
+The main point: ...
+```
 
 ## 3. Write the commentary (one script per chapter)
 Follow the commentary rules in `styles/rohn-study.md`. Save as `aristotle/scripts/ethics-4-01.md`, with this front matter:
@@ -143,7 +177,11 @@ description: One or two sentences on the chapter's question. Full chapter read, 
    A chapter has 3 to 9 readings. Stop where an idea is complete, not at fixed intervals.
 5. "So let's put the chapter together": 3 or 4 core ideas, one line each, with `[pause 1.5]` or `[pause 2]`.
 6. "Here is a practice for this week": one small action, tied to the chapter's main idea.
-7. One or two lines leading into the next chapter. The last chapter looks back over the whole book instead.
+7. One or two lines leading into the next chapter.
+
+**The last chapter of a book** adds a look back over the whole book between steps 5 and 6 ("And step back for a moment, to the whole of Book Three"),
+and closes after the practice with "That completes Book Three...", a mention of the next book's subject if the text gives one, and a thank-you.
+Write it last, after rereading the finished plain text of every chapter. Script 12 is the model.
 
 **How to make each core idea stick**
 Use the steps that fit. Don't force all five on every passage.
@@ -159,7 +197,11 @@ Use the steps that fit. Don't force all five on every passage.
 
 Also: don't repeat what the plain text already explains, never put words in the author's mouth, never claim to be Jim Rohn or invent quotes, and
 let easy passages play without comment. In Book III the commentary is a little over half of all the words (9,953 host, 8,725 reader).
-Short chapters need relatively more: chapter 4 has 631 host words for 313 reader words.
+Short chapters need relatively more: chapter 4 has 631 host words
+for 313 reader words. About twice the reader's words is the ceiling, plus the look-back in a last chapter.
+
+Check anything the commentary says about another chapter or book against its text ("he explains this in Book Seven"). If a chapter seems to
+contradict an earlier one, say so and explain it. A listener going in order will notice.
 
 **Bracketed notes:** in Book III the reader reads them, as part of the text. With `notes: host` in the front matter the commentator reads them instead,
 as in Physics II.3. For new books follow Book III unless the user asks otherwise, and don't put a note in the middle of a sentence.
@@ -170,7 +212,8 @@ as in Physics II.3. For new books follow Book III unless the user asks otherwise
   write fuller ones, and use more precise words. Keep a few short lines for rhythm.
 - Reader too hard (under 72): split sentences and swap long words. Too easy (over 87): join a few choppy ones.
   Never drop an idea to improve the score. If a chapter can't get there without losing meaning, leave it and tell the user.
-- Check that the reader word count matches the chapter's word count. A mismatch means lines are going to the wrong voice.
+- The reader ("quote") word count must equal the chapter's own word count, "The main point:" paragraph included. A mismatch means lines are going to the wrong voice.
+- Scores are rounded: 71.7 counts as 72.
 - Length: total words divided by about 132 words a minute.
 - Azure use: a book the size of Book III uses about 85,000 of the 400,000 characters the tool allows each month
   (the tool counts request markup too), so up to four a month.
