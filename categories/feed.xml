@@ -8,7 +8,7 @@
     <atom:link href="https://obedcanario.github.io/learning-sessions/categories/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Aristotle's Categories, read in full in plain English, one chapter per episode, with commentary that breaks each idea down to first principles.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 19:23:25 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 19:23:42 +0000</lastBuildDate>
     <itunes:author>Obed Canario</itunes:author>
     <itunes:owner><itunes:name>Obed Canario</itunes:name></itunes:owner>
     <itunes:image href="https://obedcanario.github.io/learning-sessions/categories/cover.jpg"/>
@@ -16,6 +16,20 @@
     <itunes:category text="Education"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>serial</itunes:type>
+    <item>
+      <title>Categories · 13 — What Goes Together?</title>
+      <description>Things can arrive at the same moment, or need each other so completely that neither one comes first. Full chapter read, with commentary.</description>
+      <itunes:summary>Things can arrive at the same moment, or need each other so completely that neither one comes first. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://obedcanario.github.io/learning-sessions/categories/episodes/categories-13-what-goes-together.mp3" length="3667121" type="audio/mpeg"/>
+      <link>https://obedcanario.github.io/learning-sessions/categories/</link>
+      <guid isPermaLink="false">f85bf412-2a18-4231-8c0d-eb29bcaa70db</guid>
+      <pubDate>Wed, 30 Dec 2026 19:23:42 +0000</pubDate>
+      <itunes:duration>7:38</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>13</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Categories · 12 — What Comes First?</title>
       <description>First in time, first in importance, first in line. Aristotle finds five ways that one thing can come before another. Full chapter read, with commentary.</description>

@@ -166,5 +166,19 @@
     "version": 1,
     "season": 1,
     "episode": 12
+  },
+  {
+    "slug": "categories-13-what-goes-together",
+    "title": "Categories · 13 — What Goes Together?",
+    "description": "Things can arrive at the same moment, or need each other so completely that neither one comes first. Full chapter read, with commentary.",
+    "style": "rohn-study-breath",
+    "file": "categories-13-what-goes-together.mp3",
+    "bytes": 3667121,
+    "duration": "7:38",
+    "guid": "f85bf412-2a18-4231-8c0d-eb29bcaa70db",
+    "published": "2026-12-30T19:23:42+00:00",
+    "version": 1,
+    "season": 1,
+    "episode": 13
   }
 ]
