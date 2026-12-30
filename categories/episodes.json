@@ -152,5 +152,19 @@
     "version": 1,
     "season": 1,
     "episode": 11
+  },
+  {
+    "slug": "categories-12-what-comes-first",
+    "title": "Categories · 12 — What Comes First?",
+    "description": "First in time, first in importance, first in line. Aristotle finds five ways that one thing can come before another. Full chapter read, with commentary.",
+    "style": "rohn-study-breath",
+    "file": "categories-12-what-comes-first.mp3",
+    "bytes": 4088629,
+    "duration": "8:31",
+    "guid": "ac7f4116-5cd8-4b1d-9ed8-f777f54a630d",
+    "published": "2026-12-30T19:23:25+00:00",
+    "version": 1,
+    "season": 1,
+    "episode": 12
   }
 ]

@@ -8,7 +8,7 @@
     <atom:link href="https://obedcanario.github.io/learning-sessions/categories/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Aristotle's Categories, read in full in plain English, one chapter per episode, with commentary that breaks each idea down to first principles.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 19:23:06 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 19:23:25 +0000</lastBuildDate>
     <itunes:author>Obed Canario</itunes:author>
     <itunes:owner><itunes:name>Obed Canario</itunes:name></itunes:owner>
     <itunes:image href="https://obedcanario.github.io/learning-sessions/categories/cover.jpg"/>
@@ -16,6 +16,20 @@
     <itunes:category text="Education"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>serial</itunes:type>
+    <item>
+      <title>Categories · 12 — What Comes First?</title>
+      <description>First in time, first in importance, first in line. Aristotle finds five ways that one thing can come before another. Full chapter read, with commentary.</description>
+      <itunes:summary>First in time, first in importance, first in line. Aristotle finds five ways that one thing can come before another. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://obedcanario.github.io/learning-sessions/categories/episodes/categories-12-what-comes-first.mp3" length="4088629" type="audio/mpeg"/>
+      <link>https://obedcanario.github.io/learning-sessions/categories/</link>
+      <guid isPermaLink="false">ac7f4116-5cd8-4b1d-9ed8-f777f54a630d</guid>
+      <pubDate>Wed, 30 Dec 2026 19:23:25 +0000</pubDate>
+      <itunes:duration>8:31</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>12</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Categories · 11 — When the Opposite of Bad Is Also Bad</title>
       <description>Too little is bad, and its opposite, too much, is bad as well. A short chapter with a large idea about the middle. Full chapter read, with commentary.</description>
