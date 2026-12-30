@@ -377,8 +377,11 @@ def resolve_voices(voices: set[str]) -> dict[str, tuple[str, str] | None]:
     return {v: (creds if v in missing else None) for v in voices}
 
 
-async def tts(text: str, out: Path, voice: str, rate: str, pitch: str, retries: int = 4,
+async def tts(text: str, out: Path, voice: str, rate: str, pitch: str,
               azure: tuple[str, str] | None = None) -> None:
+    # The free service sometimes drops requests at random (seen 2026-12-30), so keep asking for the same voice.
+    # Azure gets fewer tries because every try counts toward the monthly cap.
+    retries = 4 if azure else 15
     for attempt in range(retries):
         try:
             if azure:
@@ -391,7 +394,7 @@ async def tts(text: str, out: Path, voice: str, rate: str, pitch: str, retries: 
             if attempt == retries - 1:
                 raise
             print(f"  tts retry ({e})", file=sys.stderr)
-        await asyncio.sleep(2 * (attempt + 1))
+        await asyncio.sleep(min(2 * (attempt + 1), 10))
     sys.exit(f"TTS produced no audio for: {text[:80]}")
 
 
