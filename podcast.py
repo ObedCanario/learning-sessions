@@ -303,6 +303,26 @@ def azure_credentials() -> tuple[str, str] | None:
     return (key, os.environ.get("AZURE_SPEECH_REGION", "eastus").strip()) if key else None
 
 
+# Hard stop below the free allowance (500,000 characters a month), so Azure can never bill for this tool.
+AZURE_MONTHLY_CAP = 400_000
+AZURE_USAGE = Path.home() / ".local" / "state" / "podcast-tts" / "azure-usage.json"
+
+
+def azure_budget(chars: int, spend: bool = True) -> int:
+    """Count characters sent to Azure this month (UTC); exit before a request would pass the cap."""
+    month = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m")
+    usage = json.loads(AZURE_USAGE.read_text()) if AZURE_USAGE.exists() else {}
+    used = usage.get(month, 0)
+    if used + chars > AZURE_MONTHLY_CAP:
+        sys.exit(f"STOPPED to stay free: {used:,} Azure characters used this month, {chars:,} more needed, "
+                 f"and the cap is {AZURE_MONTHLY_CAP:,}. It resets next month.")
+    if spend:
+        usage[month] = used + chars
+        AZURE_USAGE.parent.mkdir(parents=True, exist_ok=True)
+        AZURE_USAGE.write_text(json.dumps(usage))
+    return used
+
+
 async def azure_request(method: str, path: str, creds: tuple[str, str], **kw) -> bytes:
     import aiohttp, certifi, ssl  # installed with edge-tts
     key, region = creds
@@ -325,6 +345,7 @@ async def azure_save(text: str, out: Path, voice: str, rate: str, pitch: str, cr
     ssml = ("<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-US'>"
             f"<voice name='{voice}'><prosody pitch='{pitch}' rate='{rate}' volume='+0%'>"
             f"{escape(text)}</prosody></voice></speak>")
+    azure_budget(len(ssml))     # counted before sending, retries and markup included: errs on the high side
     out.write_bytes(await azure_request("POST", "v1", creds, data=ssml.encode(), headers={
         "Content-Type": "application/ssml+xml",
         "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3"}))
@@ -402,6 +423,9 @@ def render_audio(body: str, style: dict, out_mp3: Path, title: str, author: str)
     n_speech = sum(1 for s in segs if s[0] == "speech")
     used = {style[("quote_" if s[2] == "quote" else "") + "voice"] for s in segs if s[0] == "speech"}
     source = resolve_voices(used)
+    if any(source.values()):    # check the whole episode up front (+400: markup per request)
+        azure_budget(sum(len(s[1]) + 400 for s in segs if s[0] == "speech"
+                         and source[style[("quote_" if s[2] == "quote" else "") + "voice"]]), spend=False)
     print(f"Rendering {n_speech} segments (" + ", ".join(
         f"{v} via {'Azure' if source[v] else 'free service'}" for v in sorted(used)) + ")...")
     with tempfile.TemporaryDirectory() as td:
