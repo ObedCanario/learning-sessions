@@ -8,7 +8,7 @@
     <atom:link href="https://obedcanario.github.io/learning-sessions/categories/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Aristotle's Categories, read in full in plain English, one chapter per episode, with commentary that breaks each idea down to first principles.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 18:52:10 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 18:54:48 +0000</lastBuildDate>
     <itunes:author>Obed Canario</itunes:author>
     <itunes:owner><itunes:name>Obed Canario</itunes:name></itunes:owner>
     <itunes:image href="https://obedcanario.github.io/learning-sessions/categories/cover.jpg"/>
@@ -16,6 +16,20 @@
     <itunes:category text="Education"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>serial</itunes:type>
+    <item>
+      <title>Categories · 6 — How Much?</title>
+      <description>Why a mountain can be small and a grain of millet can be large, and why time runs on without a gap while numbers come in pieces. Full chapter read, with commentary.</description>
+      <itunes:summary>Why a mountain can be small and a grain of millet can be large, and why time runs on without a gap while numbers come in pieces. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://obedcanario.github.io/learning-sessions/categories/episodes/categories-06-how-much.mp3" length="10427380" type="audio/mpeg"/>
+      <link>https://obedcanario.github.io/learning-sessions/categories/</link>
+      <guid isPermaLink="false">0fc0197e-c7fd-4efc-9313-842543531195</guid>
+      <pubDate>Wed, 30 Dec 2026 18:54:48 +0000</pubDate>
+      <itunes:duration>21:43</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>6</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Categories · 5 — What Holds Everything Else Up</title>
       <description>Which things are the most real? Aristotle's answer is this person and that horse, and the one ability that nothing else in the world has. Full chapter read, with commentary.</description>

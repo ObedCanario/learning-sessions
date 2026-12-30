@@ -68,5 +68,19 @@
     "version": 1,
     "season": 1,
     "episode": 5
+  },
+  {
+    "slug": "categories-06-how-much",
+    "title": "Categories · 6 — How Much?",
+    "description": "Why a mountain can be small and a grain of millet can be large, and why time runs on without a gap while numbers come in pieces. Full chapter read, with commentary.",
+    "style": "rohn-study-breath",
+    "file": "categories-06-how-much.mp3",
+    "bytes": 10427380,
+    "duration": "21:43",
+    "guid": "0fc0197e-c7fd-4efc-9313-842543531195",
+    "published": "2026-12-30T18:54:48+00:00",
+    "version": 1,
+    "season": 1,
+    "episode": 6
   }
 ]
