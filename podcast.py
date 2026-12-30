@@ -29,6 +29,7 @@ import argparse
 import asyncio
 import datetime as dt
 import email.utils
+import hashlib
 import json
 import os
 import re
@@ -418,6 +419,9 @@ def say_fix(text: str, who: str) -> str:
     return text.strip()
 
 
+PARTS = Path.home() / ".cache/podcast-tts"    # finished paragraphs of an unfinished render, so a rerun resumes
+
+
 def render_audio(body: str, style: dict, out_mp3: Path, title: str, author: str) -> None:
     segs = parse_script(body, style)
     if not any(s[0] == "speech" for s in segs):
@@ -434,6 +438,8 @@ def render_audio(body: str, style: dict, out_mp3: Path, title: str, author: str)
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         wavs: list[Path] = []
+        parts: list[Path] = []
+        PARTS.mkdir(parents=True, exist_ok=True)
         spoken = 0
         for i, s in enumerate(segs):
             wav = td / f"{i:04d}.wav"
@@ -444,9 +450,14 @@ def render_audio(body: str, style: dict, out_mp3: Path, title: str, author: str)
                 continue
             _, text, who = s
             p = "quote_" if who == "quote" else ""
-            mp3 = td / f"{i:04d}.mp3"
-            asyncio.run(tts(say_fix(text, who), mp3, style[p + "voice"], style[p + "rate"], style[p + "pitch"],
-                            azure=source[style[p + "voice"]]))
+            say, voice = say_fix(text, who), style[p + "voice"]
+            settings = (say, voice, style[p + "rate"], style[p + "pitch"], bool(source[voice]))
+            mp3 = PARTS / (hashlib.sha256(repr(settings).encode()).hexdigest() + ".mp3")
+            parts.append(mp3)
+            if not mp3.exists():      # already there = recorded by an earlier run that stopped halfway
+                fresh = td / f"{i:04d}.mp3"
+                asyncio.run(tts(say, fresh, voice, settings[2], settings[3], azure=source[voice]))
+                shutil.move(fresh, mp3)
             run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-ar", "24000", "-ac", "1",
                  "-c:a", "pcm_s16le", str(wav)])
             wavs.append(wav)
@@ -461,6 +472,8 @@ def render_audio(body: str, style: dict, out_mp3: Path, title: str, author: str)
              "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", BITRATE,
              "-id3v2_version", "3", "-metadata", f"title={title}", "-metadata", f"artist={author}",
              str(out_mp3)])
+    for part in parts:      # the episode is finished, so nothing to resume
+        part.unlink(missing_ok=True)
 
 
 def duration_seconds(path: Path) -> int:
