@@ -2,7 +2,7 @@
 title: Sample · Metaphysics IX · 6 — Movements and Activities
 slug: sample-metaphysics-9
 style: rohn-study
-source: metaphysics/sources/metaphysics-9.md
+source: metaphysics/scripts/samples/excerpt-9.md
 chapter: 6
 description: Short sample from Book Nine, not for publishing.
 ---
@@ -12,7 +12,7 @@ Here is the question. Are you always on the way to your life, or are you already
 
 Aristotle notices that human activities come in two very different varieties. Listen for what separates losing weight from simply seeing.
 
-{{read 7-8}}
+{{read 1-2}}
 
 Here is the root of it. Some activities are only complete when they are finished. Building a house is like that, because until the house is finished, you don't have a house. Other activities are already complete the entire time you are doing them. When you are enjoying a conversation with a good friend, you are not waiting for the conversation to be finished so that it can finally count.
 

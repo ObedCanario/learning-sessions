@@ -19,7 +19,8 @@ Each show is its own Apple Podcasts subscription with its own feed:
   Episodes use hooks and open loops (a cold-open teaser paid off later), and the series stays under an hour.
   The commentary uses this podcast tool as a running "lab" example; keep its facts true to the code.
 
-- `metaphysics/` = **Metaphysics** (serial; season = book number, episode = chapter): prepared, not published yet.
+- `metaphysics/` = **Metaphysics** (serial; season = book number, episode = chapter): samples only so far, not published.
+  The user said (2026-12-30) not to start the books yet: write no more scripts and record no more chapters until they say so.
   Books I, VI, IX and XII in plain English in `sources/metaphysics-<n>.md` (from Ross, book-study procedure).
   New works get their own show like this one.
   Feed once published: https://obedcanario.github.io/learning-sessions/metaphysics/feed.xml
@@ -88,6 +89,8 @@ only), `check <scripts>` (includes + readability).
   The host is the same voice and settings too, but Andrew Multilingual's timing varies slightly from take to take (1-2% in length,
   also between two Azure takes), so a small difference from a published episode is normal. Azure is no closer; keep him on the free service.
 - Setup: `python3 -m venv .venv && .venv/bin/pip install edge-tts pillow textstat` (needs ffmpeg)
+- The free voice service sometimes drops requests for a while (2026-12-30). The tool keeps asking for the same voice, and finished paragraphs are
+  kept in `~/.cache/podcast-tts`, so if a render stops, run the same command again and it resumes.
 - Audio is 64 kbps mono (~0.5 MB/min). The GitHub Pages site limit is ~1 GB, so watch total size.
 
 Feeds are unlisted, not secret: anyone with the URL can listen. They stay out of Apple's

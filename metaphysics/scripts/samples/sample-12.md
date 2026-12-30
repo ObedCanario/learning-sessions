@@ -2,7 +2,7 @@
 title: Sample · Metaphysics XII · 7 — What Moves Everything Without Moving
 slug: sample-metaphysics-12
 style: rohn-study
-source: metaphysics/sources/metaphysics-12.md
+source: metaphysics/scripts/samples/excerpt-12.md
 chapter: 7
 description: Short sample from Book Twelve, not for publishing.
 ---
@@ -12,9 +12,9 @@ Here is the question. How could anything move the entire world without ever movi
 
 Aristotle's answer is one of the most famous ideas in philosophy. It moves things the way that something you love moves you. Listen to how he describes the life of that first mover.
 
-{{read 6}}
+{{read 1}}
 
-{{read 8}}
+{{read 2}}
 
 Let's go slowly, because there is a beautiful comparison inside that passage. Remember your best hour of the past year, when your mind was completely awake and you finally understood something important. For us, that hour ends. We become tired, or hungry, or the telephone rings. Aristotle says that God's life resembles our best hour, except that it continues eternally, and it may be even better than that.
 

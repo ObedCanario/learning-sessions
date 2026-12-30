@@ -2,7 +2,7 @@
 title: Sample · Metaphysics VI · 2 — Why There Is No Science of Accidents
 slug: sample-metaphysics-6
 style: rohn-study
-source: metaphysics/sources/metaphysics-6.md
+source: metaphysics/scripts/samples/excerpt-6.md
 chapter: 2
 description: Short sample from Book Six, not for publishing.
 ---
@@ -12,7 +12,7 @@ Here is the question. When something surprising happens to you, how do you decid
 
 Aristotle separates everything that happens into three different categories, so listen carefully for all three.
 
-{{read 6-7}}
+{{read 1-2}}
 
 Let's take that down to the studs. Some things are always true. Some things are usually true. And some things just happen. Genuine knowledge is constructed from the first two groups, because those are the only ones that repeat consistently.
 
