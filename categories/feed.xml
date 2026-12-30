@@ -8,7 +8,7 @@
     <atom:link href="https://obedcanario.github.io/learning-sessions/categories/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Aristotle's Categories, read in full in plain English, one chapter per episode, with commentary that breaks each idea down to first principles.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 18:49:51 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 18:50:05 +0000</lastBuildDate>
     <itunes:author>Obed Canario</itunes:author>
     <itunes:owner><itunes:name>Obed Canario</itunes:name></itunes:owner>
     <itunes:image href="https://obedcanario.github.io/learning-sessions/categories/cover.jpg"/>
@@ -16,6 +16,20 @@
     <itunes:category text="Education"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>serial</itunes:type>
+    <item>
+      <title>Categories · 3 — What Is True of the Kind Is True of You</title>
+      <description>Why a fact about animals is automatically a fact about you, and why different families of things need different dividing lines. Full chapter read, with commentary.</description>
+      <itunes:summary>Why a fact about animals is automatically a fact about you, and why different families of things need different dividing lines. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://obedcanario.github.io/learning-sessions/categories/episodes/categories-03-true-of-the-kind.mp3" length="2771682" type="audio/mpeg"/>
+      <link>https://obedcanario.github.io/learning-sessions/categories/</link>
+      <guid isPermaLink="false">e85e3bd4-285b-46b9-9c43-2c3ab248036a</guid>
+      <pubDate>Wed, 30 Dec 2026 18:50:05 +0000</pubDate>
+      <itunes:duration>5:46</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>3</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Categories · 2 — Said of a Thing, or In a Thing</title>
       <description>With only two questions, Aristotle sorts everything that exists into four groups. Full chapter read, with commentary.</description>

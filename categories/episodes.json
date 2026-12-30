@@ -26,5 +26,19 @@
     "version": 1,
     "season": 1,
     "episode": 2
+  },
+  {
+    "slug": "categories-03-true-of-the-kind",
+    "title": "Categories · 3 — What Is True of the Kind Is True of You",
+    "description": "Why a fact about animals is automatically a fact about you, and why different families of things need different dividing lines. Full chapter read, with commentary.",
+    "style": "rohn-study-breath",
+    "file": "categories-03-true-of-the-kind.mp3",
+    "bytes": 2771682,
+    "duration": "5:46",
+    "guid": "e85e3bd4-285b-46b9-9c43-2c3ab248036a",
+    "published": "2026-12-30T18:50:05+00:00",
+    "version": 1,
+    "season": 1,
+    "episode": 3
   }
 ]
