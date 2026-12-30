@@ -3,3 +3,6 @@ __pycache__/
 preview*.mp3
 inbox/
 .DS_Store
+
+# downloaded original translations (re-download with book_text.py fetch)
+*/sources/originals/
