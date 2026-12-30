@@ -8,7 +8,7 @@
     <atom:link href="https://obedcanario.github.io/learning-sessions/categories/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Aristotle's Categories, read in full in plain English, one chapter per episode, with commentary that breaks each idea down to first principles.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 18:50:05 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 18:50:22 +0000</lastBuildDate>
     <itunes:author>Obed Canario</itunes:author>
     <itunes:owner><itunes:name>Obed Canario</itunes:name></itunes:owner>
     <itunes:image href="https://obedcanario.github.io/learning-sessions/categories/cover.jpg"/>
@@ -16,6 +16,20 @@
     <itunes:category text="Education"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>serial</itunes:type>
+    <item>
+      <title>Categories · 4 — The Ten Categories</title>
+      <description>The famous list. Ten questions you can ask about anything, and the reason a single word is never true or false. Full chapter read, with commentary.</description>
+      <itunes:summary>The famous list. Ten questions you can ask about anything, and the reason a single word is never true or false. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://obedcanario.github.io/learning-sessions/categories/episodes/categories-04-ten-categories.mp3" length="3497426" type="audio/mpeg"/>
+      <link>https://obedcanario.github.io/learning-sessions/categories/</link>
+      <guid isPermaLink="false">89257a95-9a10-4152-b591-3966e3c9236f</guid>
+      <pubDate>Wed, 30 Dec 2026 18:50:22 +0000</pubDate>
+      <itunes:duration>7:17</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>4</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Categories · 3 — What Is True of the Kind Is True of You</title>
       <description>Why a fact about animals is automatically a fact about you, and why different families of things need different dividing lines. Full chapter read, with commentary.</description>

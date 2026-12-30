@@ -40,5 +40,19 @@
     "version": 1,
     "season": 1,
     "episode": 3
+  },
+  {
+    "slug": "categories-04-ten-categories",
+    "title": "Categories · 4 — The Ten Categories",
+    "description": "The famous list. Ten questions you can ask about anything, and the reason a single word is never true or false. Full chapter read, with commentary.",
+    "style": "rohn-study-breath",
+    "file": "categories-04-ten-categories.mp3",
+    "bytes": 3497426,
+    "duration": "7:17",
+    "guid": "89257a95-9a10-4152-b591-3966e3c9236f",
+    "published": "2026-12-30T18:50:22+00:00",
+    "version": 1,
+    "season": 1,
+    "episode": 4
   }
 ]
