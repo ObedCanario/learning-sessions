@@ -82,5 +82,19 @@
     "version": 1,
     "season": 1,
     "episode": 6
+  },
+  {
+    "slug": "categories-07-things-that-point",
+    "title": "Categories · 7 — Things That Point to Something Else",
+    "description": "There is no double without a half, and no parent without a child. How to name both sides of a relationship exactly, and which side existed first. Full chapter read, with commentary.",
+    "style": "rohn-study-breath",
+    "file": "categories-07-things-that-point.mp3",
+    "bytes": 13209160,
+    "duration": "27:31",
+    "guid": "762c64ed-6948-4ac0-9232-ce44961f1706",
+    "published": "2026-12-30T19:20:14+00:00",
+    "version": 1,
+    "season": 1,
+    "episode": 7
   }
 ]
