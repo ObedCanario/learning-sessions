@@ -110,5 +110,19 @@
     "version": 1,
     "season": 1,
     "episode": 8
+  },
+  {
+    "slug": "categories-09-doing-and-being-acted-on",
+    "title": "Categories · 9 — Doing, Being Acted On, and the Rest",
+    "description": "Aristotle finishes the list of ten in three short paragraphs, and shows what a good teacher leaves out. Full chapter read, with commentary.",
+    "style": "rohn-study-breath",
+    "file": "categories-09-doing-and-being-acted-on.mp3",
+    "bytes": 2590489,
+    "duration": "5:24",
+    "guid": "65583c62-3680-488a-bc19-6efb8440a613",
+    "published": "2026-12-30T19:21:58+00:00",
+    "version": 1,
+    "season": 1,
+    "episode": 9
   }
 ]

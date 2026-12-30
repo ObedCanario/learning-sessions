@@ -8,7 +8,7 @@
     <atom:link href="https://obedcanario.github.io/learning-sessions/categories/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Aristotle's Categories, read in full in plain English, one chapter per episode, with commentary that breaks each idea down to first principles.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 19:21:09 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 19:21:58 +0000</lastBuildDate>
     <itunes:author>Obed Canario</itunes:author>
     <itunes:owner><itunes:name>Obed Canario</itunes:name></itunes:owner>
     <itunes:image href="https://obedcanario.github.io/learning-sessions/categories/cover.jpg"/>
@@ -16,6 +16,20 @@
     <itunes:category text="Education"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>serial</itunes:type>
+    <item>
+      <title>Categories · 9 — Doing, Being Acted On, and the Rest</title>
+      <description>Aristotle finishes the list of ten in three short paragraphs, and shows what a good teacher leaves out. Full chapter read, with commentary.</description>
+      <itunes:summary>Aristotle finishes the list of ten in three short paragraphs, and shows what a good teacher leaves out. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://obedcanario.github.io/learning-sessions/categories/episodes/categories-09-doing-and-being-acted-on.mp3" length="2590489" type="audio/mpeg"/>
+      <link>https://obedcanario.github.io/learning-sessions/categories/</link>
+      <guid isPermaLink="false">65583c62-3680-488a-bc19-6efb8440a613</guid>
+      <pubDate>Wed, 30 Dec 2026 19:21:58 +0000</pubDate>
+      <itunes:duration>5:24</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>9</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Categories · 8 — What Is It Like?</title>
       <description>The difference between a passing mood and a settled habit, a natural gift and a learned skill, and what it really means for two things to be alike. Full chapter read, with commentary.</description>
