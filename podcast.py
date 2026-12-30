@@ -6,6 +6,7 @@ Usage (add --show NAME before the command for a show other than the root one):
                      [--season N] [--episode N] [--no-push]
   pod replace SLUG SCRIPT [--title ..] [--style ..] [--description ..] [--no-push]
   pod remove SLUG [--no-push]
+  pod record SCRIPT...        (records many scripts side by side; publish then only assembles them)
   pod list | feed
   pod preview SCRIPT [--style ..] [-o out.mp3]     # audio only, nothing published
   pod check SCRIPT                                  # includes + readability, no audio
@@ -37,6 +38,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import uuid
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -431,6 +433,43 @@ def say_fix(text: str, who: str) -> str:
 PARTS = Path.home() / ".cache/podcast-tts"    # finished paragraphs of an unfinished render, so a rerun resumes
 
 
+def part_file(seg: tuple, style: dict, source: dict) -> tuple[Path, tuple]:
+    """Cache file and voice settings for one spoken paragraph."""
+    _, text, who = seg
+    p = "quote_" if who == "quote" else ""
+    say, voice = say_fix(text, who), style[p + "voice"]
+    breath = float(style.get("quote_line_pause") or 0) if who == "quote" else 0
+    if "\n" in say and not source[voice]:
+        sys.exit("`quote_line_pause` needs a reader voice from Azure: the free service ignores breaks.")
+    settings = (say, voice, style[p + "rate"], style[p + "pitch"], bool(source[voice]), breath)
+    return PARTS / (hashlib.sha256(repr(settings).encode()).hexdigest() + ".mp3"), settings
+
+
+async def record_parts(todo: dict[Path, tuple], source: dict) -> None:
+    """Record paragraphs into the cache: free service 8 at a time, Azure one by one (free tier: 20 a minute)."""
+    PARTS.mkdir(parents=True, exist_ok=True)
+    gates = {True: asyncio.Semaphore(1), False: asyncio.Semaphore(8)}
+    done = 0
+
+    async def one(mp3: Path, s: tuple) -> None:
+        nonlocal done
+        say, voice, rate, pitch, azure, breath = s
+        async with gates[azure]:
+            fresh = mp3.with_suffix(".part")
+            await tts(say, fresh, voice, rate, pitch, azure=source[voice], breath=breath)
+            fresh.rename(mp3)
+            if azure:
+                await asyncio.sleep(1.5)
+        done += 1
+        if done % 10 == 0 or done == len(todo):
+            print(f"  {done}/{len(todo)}", flush=True)
+
+    results = await asyncio.gather(*(one(m, s) for m, s in todo.items()), return_exceptions=True)
+    failed = [r for r in results if isinstance(r, BaseException)]
+    if failed:
+        sys.exit(f"{len(failed)} paragraphs were not recorded ({failed[0]}). Run the same command again to resume.")
+
+
 def render_audio(body: str, style: dict, out_mp3: Path, title: str, author: str) -> None:
     segs = parse_script(body, style)
     if not any(s[0] == "speech" for s in segs):
@@ -447,7 +486,6 @@ def render_audio(body: str, style: dict, out_mp3: Path, title: str, author: str)
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         wavs: list[Path] = []
-        parts: list[Path] = []
         PARTS.mkdir(parents=True, exist_ok=True)
         spoken = 0
         for i, s in enumerate(segs):
@@ -457,19 +495,10 @@ def render_audio(body: str, style: dict, out_mp3: Path, title: str, author: str)
                     silence(s[1], wav)
                     wavs.append(wav)
                 continue
-            _, text, who = s
-            p = "quote_" if who == "quote" else ""
-            say, voice = say_fix(text, who), style[p + "voice"]
-            breath = float(style.get("quote_line_pause") or 0) if who == "quote" else 0
-            if "\n" in say and not source[voice]:
-                sys.exit("`quote_line_pause` needs a reader voice from Azure: the free service ignores breaks.")
-            settings = (say, voice, style[p + "rate"], style[p + "pitch"], bool(source[voice]), breath)
-            mp3 = PARTS / (hashlib.sha256(repr(settings).encode()).hexdigest() + ".mp3")
-            parts.append(mp3)
+            mp3, (say, voice, rate, pitch, _, breath) = part_file(s, style, source)
             if not mp3.exists():      # already there = recorded by an earlier run that stopped halfway
                 fresh = td / f"{i:04d}.mp3"
-                asyncio.run(tts(say, fresh, voice, settings[2], settings[3], azure=source[voice],
-                                breath=breath))
+                asyncio.run(tts(say, fresh, voice, rate, pitch, azure=source[voice], breath=breath))
                 shutil.move(fresh, mp3)
             run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-ar", "24000", "-ac", "1",
                  "-c:a", "pcm_s16le", str(wav)])
@@ -485,8 +514,9 @@ def render_audio(body: str, style: dict, out_mp3: Path, title: str, author: str)
              "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", BITRATE,
              "-id3v2_version", "3", "-metadata", f"title={title}", "-metadata", f"artist={author}",
              str(out_mp3)])
-    for part in parts:      # the episode is finished, so nothing to resume
-        part.unlink(missing_ok=True)
+    for part in PARTS.glob("*.mp3"):      # kept a few days: episodes share phrases and may be re-recorded
+        if time.time() - part.stat().st_mtime > 3 * 86400:
+            part.unlink(missing_ok=True)
 
 
 def duration_seconds(path: Path) -> int:
@@ -711,6 +741,23 @@ def cmd_preview(a, show: Show) -> None:
     print(f"{out}: {hms(duration_seconds(out))}")
 
 
+def cmd_record(a, show: Show) -> None:
+    """Record all paragraphs of several scripts ahead of time, so publishing them is quick."""
+    segs = []
+    for script in a.scripts:
+        body, info = prepare(Path(script))
+        style = load_style(info["meta"].get("style"))
+        segs += [(s, style) for s in parse_script(body, style) if s[0] == "speech"]
+    source = resolve_voices({st[("quote_" if s[2] == "quote" else "") + "voice"] for s, st in segs})
+    todo = dict(part_file(s, st, source) for s, st in segs)
+    todo = {m: s for m, s in todo.items() if not m.exists()}
+    azure = [s for s in todo.values() if s[4]]
+    if azure:
+        azure_budget(sum(len(s[0]) + 400 + 25 * s[0].count("\n") for s in azure), spend=False)
+    print(f"{len(todo)} paragraphs to record ({len(azure)} via Azure)", flush=True)
+    asyncio.run(record_parts(todo, source))
+
+
 def cmd_new_show(a, _show: Show) -> None:
     d = ROOT / a.name
     if (d / "podcast.json").exists():
@@ -769,6 +816,10 @@ def main() -> None:
     s.add_argument("scripts", nargs="+")
     s.add_argument("--style")
     s.set_defaults(func=cmd_check)
+
+    s = sub.add_parser("record")
+    s.add_argument("scripts", nargs="+")
+    s.set_defaults(func=cmd_record)
 
     s = sub.add_parser("preview")
     s.add_argument("script")

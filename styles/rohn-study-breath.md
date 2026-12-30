@@ -12,10 +12,10 @@ switch_pause: 1.8
 intro_pause: 1.0
 outro_pause: 3.0
 ---
-# Style: rohn-study with a slower reader that breathes (TRIAL, 2026-12-30)
+# Style: rohn-study with a slower reader that breathes (APPROVED by ear, 2026-12-30)
 
-Same voices, host and writing rules as `styles/rohn-study.md`. Only the reader's cadence differs. It is on trial:
-use it only for samples until the user approves it by ear.
+Same voices, host and writing rules as `styles/rohn-study.md`. Only the reader's cadence differs.
+The user heard the Book IX sample and approved it ("Perfect I love it"). First used for the whole Categories. Use it for every new book study.
 
 The cadence comes from the user's approved Deepstash-style videos (`../Video App -Deepstash Inspired/style-bible.md`, section 7:
 "a paragraph break is the pause, and it goes where the listener has something to answer").

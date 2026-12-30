@@ -19,12 +19,16 @@ Each show is its own Apple Podcasts subscription with its own feed:
   Episodes use hooks and open loops (a cold-open teaser paid off later), and the series stays under an hour.
   The commentary uses this podcast tool as a running "lab" example; keep its facts true to the code.
 
+- `categories/` = **Categories** (serial; one season, episode = chapter 1–15). The user wants to hear it before the Metaphysics.
+  First show in the approved breathing cadence (`styles/rohn-study-breath.md`). Plain English in `sources/categories.md`, from Edghill (the user's paste).
+  Feed: https://obedcanario.github.io/learning-sessions/categories/feed.xml
+
 - `metaphysics/` = **Metaphysics** (serial; season = book number, episode = chapter): samples only so far, not published.
   The user said (2026-12-30) not to start the books yet: write no more scripts and record no more chapters until they say so.
   Books I, VI, IX and XII in plain English in `sources/metaphysics-<n>.md` (from Ross, book-study procedure).
   New works get their own show like this one.
-  On trial: `styles/rohn-study-breath.md`, a slower reader (-16%) with a 2-second breath between thoughts, from the user's Deepstash videos.
-  Samples only until the user approves it by ear; the other shows keep `rohn-study`.
+  Use `styles/rohn-study-breath.md` for it: a slower reader (-16%) with a 2-second breath between thoughts, from the user's Deepstash videos,
+  approved by ear 2026-12-30. Published shows keep `rohn-study`; don't redo them.
   Feed once published: https://obedcanario.github.io/learning-sessions/metaphysics/feed.xml
 
 Use `./pod --show <folder> ...` for any show other than the root one.
@@ -72,7 +76,7 @@ a challenge each week, a cliffhanger bridge, and the series under the user's tim
 episode) and a versioned file (`<slug>-v2.mp3`) so apps re-download it.
 
 ## Other commands
-`list`, `remove <slug>`, `feed` (rebuild from episodes.json), `preview <script> -o x.mp3` (audio
+`record <scripts...>` (records many scripts side by side into the cache, so `publish` only assembles them: use it for a whole book), `list`, `remove <slug>`, `feed` (rebuild from episodes.json), `preview <script> -o x.mp3` (audio
 only), `check <scripts>` (includes + readability).
 
 ## Files and setup
@@ -80,7 +84,8 @@ only), `check <scripts>` (includes + readability).
   (generated), `episodes/` (MP3), `scripts/`, `sources/`
 - TTS: edge-tts (free Microsoft neural voices). Voices: `.venv/bin/edge-tts --list-voices`
 - **Voices are fixed by the user** (golden sample = Software Architecture as published): host
-  `en-US-AndrewMultilingualNeural` -3% / +0Hz, reader `en-GB-RyanNeural` -8% / -2Hz. Don't change or substitute them.
+  `en-US-AndrewMultilingualNeural` -3% / +0Hz, reader `en-GB-RyanNeural` -8% / -2Hz
+  (book studies from Categories on: -16% with breaths, same voice). Don't change or substitute them.
   The free service dropped Ryan (found 2026-12-30) and answers to his name with Oliver's voice, which the user rejected.
   `podcast.py` therefore stops if a voice isn't listed, and gets it from Azure Speech when a key is available:
   Keychain item `azure-speech-key` (or `AZURE_SPEECH_KEY`), region `eastus` unless `AZURE_SPEECH_REGION` is set.

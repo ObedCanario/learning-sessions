@@ -20,9 +20,11 @@ older host voice (Guy) that the user later rejected. All new episodes use the ap
 | Tone | Calm, reflective, Rohn-style | MrBeast-style hooks and cliffhangers |
 
 ## Voices (approved by the user 2026-12-30; never substitute)
-Style `rohn-study` already sets these:
+Style `rohn-study` (Ethics III) sets these:
 - **Commentator (host):** `en-US-AndrewMultilingualNeural`, rate -3%, pitch +0Hz (free service)
 - **Reader:** `en-GB-RyanNeural`, rate -8%, pitch -2Hz (Azure Speech, Free F0)
+
+New books use `rohn-study-breath` (approved 2026-12-30): the same two voices, with the reader at -16% and 2-second breaths.
 
 If the tool says STOPPED, tell the user. Don't work around it.
 
@@ -119,6 +121,24 @@ then go through again for the metaphors, references, and sentence order.
 | temperance | temperance, "which means self-control with pleasures" |
 | self-indulgence | self-indulgence, "which means overdoing pleasures" |
 
+**Categories word list** (from Edghill):
+
+| Edghill | Our words |
+|---|---|
+| equivocal / univocal / derivative | share only a name / share a name and a meaning / named after something |
+| predicable of / present in a subject | said of / in a subject |
+| species / genus / differentia | kind / wider kind / difference |
+| primary / secondary substance | the same words |
+| variation of degree | a more and a less |
+| discrete / continuous | separate / continuous |
+| relatives / correlative | relatives / partner that points back |
+| habit / disposition | habit / condition |
+| affective quality / affection | the same words, with a note |
+| contraries / intermediate | contraries / something in between |
+| positive / privative | having / lacking |
+| affirmation / negation | saying yes / saying no |
+| prior / simultaneous | before / together |
+
 **Metaphysics word list** (Books I, VI, IX, XII):
 
 | Ross | Our word |
@@ -185,6 +205,9 @@ The main point: ...
 ```
 
 ## 3. Write the commentary (one script per chapter)
+**For every new book, use `style: rohn-study-breath`** (approved 2026-12-30, first used for the Categories). Lay out the plain English with one thought
+per line, following the layout rules in that style file. Each new line is a 2-second breath. The commentary rules are the same.
+
 Follow the commentary rules in `styles/rohn-study.md`. Save as `aristotle/scripts/ethics-4-01.md`, with this front matter:
 ```
 ---
@@ -192,7 +215,7 @@ title: Ethics III · 4 — What We Wish For
 slug: ethics-3-04-what-we-wish-for
 season: 3
 episode: 4
-style: rohn-study
+style: rohn-study-breath
 source: aristotle/sources/ethics-3.md
 chapter: 4
 description: One or two sentences on the chapter's question. Full chapter read, with commentary.
@@ -252,7 +275,9 @@ as in Physics II.3. For new books follow Book III unless the user asks otherwise
 1. Fetch the original, write and check the plain English for the whole book.
 2. Write chapter 1's script and tune it into range. `./pod preview` it and **send it to the user**. Continue once they're happy with it.
 3. Write the remaining scripts in batches of 3 or 4, checking after each batch.
-4. Publish in chapter order, in the background, one after another. Use `--no-push` on all but the last, so there is one upload:
+4. `./pod --show s record <all scripts>` in the background records every paragraph side by side (the one-at-a-time way took over 10 minutes for one short
+   episode when the free service was dropping requests). If it stops, run it again and it resumes. Publishing then only assembles the audio.
+   Publish in chapter order, one after another. Use `--no-push` on all but the last, so there is one upload:
    `./pod --show aristotle publish aristotle/scripts/ethics-4-01.md --no-push`. Book III took about 20–25 minutes to render.
    For a brand-new show, push after episode 1. Until then its feed doesn't exist and Apple says "unable to follow".
 5. Check that the live feed has the right number of episodes and one MP3 loads. Offer finished chapters as MP3s if the user wants to start early.
