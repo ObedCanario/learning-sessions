@@ -67,6 +67,12 @@ only), `check <scripts>` (includes + readability).
 - Per show: `podcast.json`, `episodes.json` (source of truth), `feed.xml` + `index.html`
   (generated), `episodes/` (MP3), `scripts/`, `sources/`
 - TTS: edge-tts (free Microsoft neural voices). Voices: `.venv/bin/edge-tts --list-voices`
+- **Voices are fixed by the user** (golden sample = Software Architecture as published): host
+  `en-US-AndrewMultilingualNeural` -3% / +0Hz, reader `en-GB-RyanNeural` -8% / -2Hz. Don't change or substitute them.
+  The free service dropped Ryan (found 2026-12-30) and answers to his name with Oliver's voice, which the user rejected.
+  `podcast.py` therefore stops if a voice isn't listed, and gets it from Azure Speech when a key is available:
+  Keychain item `azure-speech-key` (or `AZURE_SPEECH_KEY`), region `eastus` unless `AZURE_SPEECH_REGION` is set.
+  The free tier has 500,000 characters a month; a 4-part series uses about 20,000 for the reader. Never put the key in this public repo.
 - Setup: `python3 -m venv .venv && .venv/bin/pip install edge-tts pillow textstat` (needs ffmpeg)
 - Audio is 64 kbps mono (~0.5 MB/min). The GitHub Pages site limit is ~1 GB, so watch total size.
 

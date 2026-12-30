@@ -30,6 +30,7 @@ import asyncio
 import datetime as dt
 import email.utils
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -289,10 +290,80 @@ def run(cmd: list[str]) -> str:
     return r.stdout
 
 
-async def tts(text: str, out: Path, voice: str, rate: str, pitch: str, retries: int = 4) -> None:
+# Microsoft retires voices from the free (edge) service but keeps answering to the old name with a
+# DIFFERENT voice: since about December 2026 "en-GB-RyanNeural" returns Oliver. So a voice is only
+# used on the free service while it is listed there. Otherwise it must come from Azure Speech, or we stop.
+def azure_credentials() -> tuple[str, str] | None:
+    """(key, region) from the environment or the macOS Keychain. Never stored in this public repo."""
+    key = os.environ.get("AZURE_SPEECH_KEY", "").strip()
+    if not key and shutil.which("security"):
+        r = subprocess.run(["security", "find-generic-password", "-s", "azure-speech-key", "-w"],
+                           capture_output=True, text=True)
+        key = r.stdout.strip() if r.returncode == 0 else ""
+    return (key, os.environ.get("AZURE_SPEECH_REGION", "eastus").strip()) if key else None
+
+
+async def azure_request(method: str, path: str, creds: tuple[str, str], **kw) -> bytes:
+    import aiohttp, certifi, ssl  # installed with edge-tts
+    key, region = creds
+    headers = {"Ocp-Apim-Subscription-Key": key, "User-Agent": "podcast-tts", **kw.pop("headers", {})}
+    url = f"https://{region}.tts.speech.microsoft.com/cognitiveservices/{path}"
+    ctx = ssl.create_default_context(cafile=certifi.where())
+    async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=60)) as s:
+        async with s.request(method, url, headers=headers, ssl=ctx, **kw) as r:
+            if r.status in (401, 403):
+                sys.exit(f"Azure Speech rejected the key (HTTP {r.status}, region {region}). "
+                         "Check the key, and set AZURE_SPEECH_REGION if the resource isn't in eastus.")
+            if r.status == 429:           # the free tier has a per-minute request limit
+                await asyncio.sleep(20)
+            r.raise_for_status()
+            return await r.read()
+
+
+async def azure_save(text: str, out: Path, voice: str, rate: str, pitch: str, creds: tuple[str, str]) -> None:
+    # Same SSML and output format that edge-tts sends, so settings mean the same thing on both services.
+    ssml = ("<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-US'>"
+            f"<voice name='{voice}'><prosody pitch='{pitch}' rate='{rate}' volume='+0%'>"
+            f"{escape(text)}</prosody></voice></speak>")
+    out.write_bytes(await azure_request("POST", "v1", creds, data=ssml.encode(), headers={
+        "Content-Type": "application/ssml+xml",
+        "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3"}))
+
+
+def resolve_voices(voices: set[str]) -> dict[str, tuple[str, str] | None]:
+    """Map each voice to None (free service) or Azure credentials. Exit rather than use a stand-in."""
+    async def names(fetch):
+        for attempt in range(3):
+            try:
+                return {v["ShortName"] for v in await fetch()}
+            except Exception as e:
+                if attempt == 2:
+                    sys.exit(f"Could not read the voice list, so voices can't be verified: {e}")
+                await asyncio.sleep(2)
+
+    free = asyncio.run(names(edge_tts.list_voices))
+    missing = sorted(voices - free)
+    creds = azure_credentials() if missing else None
+    if missing and not creds:
+        sys.exit(f"STOPPED: {', '.join(missing)} is no longer on the free voice service, which would silently "
+                 "substitute another voice. Add an Azure Speech key (see 'Voices' in CLAUDE.md) or change the style.")
+    if missing:
+        async def azure_list():
+            return json.loads(await azure_request("GET", "voices/list", creds))
+        gone = [v for v in missing if v not in asyncio.run(names(azure_list))]
+        if gone:
+            sys.exit(f"STOPPED: {', '.join(gone)} is not on the free service or on Azure Speech ({creds[1]}).")
+    return {v: (creds if v in missing else None) for v in voices}
+
+
+async def tts(text: str, out: Path, voice: str, rate: str, pitch: str, retries: int = 4,
+              azure: tuple[str, str] | None = None) -> None:
     for attempt in range(retries):
         try:
-            await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(str(out))
+            if azure:
+                await azure_save(text, out, voice, rate, pitch, azure)
+            else:
+                await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(str(out))
             if out.exists() and out.stat().st_size > 0:
                 return
         except Exception as e:  # network hiccups
@@ -329,7 +400,10 @@ def render_audio(body: str, style: dict, out_mp3: Path, title: str, author: str)
         sys.exit("Script has no speakable text.")
     segs = [("pause", style["intro_pause"])] + segs + [("pause", style["outro_pause"])]
     n_speech = sum(1 for s in segs if s[0] == "speech")
-    print(f"Rendering {n_speech} segments (host {style['voice']}, quote {style['quote_voice']})...")
+    used = {style[("quote_" if s[2] == "quote" else "") + "voice"] for s in segs if s[0] == "speech"}
+    source = resolve_voices(used)
+    print(f"Rendering {n_speech} segments (" + ", ".join(
+        f"{v} via {'Azure' if source[v] else 'free service'}" for v in sorted(used)) + ")...")
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         wavs: list[Path] = []
@@ -344,7 +418,8 @@ def render_audio(body: str, style: dict, out_mp3: Path, title: str, author: str)
             _, text, who = s
             p = "quote_" if who == "quote" else ""
             mp3 = td / f"{i:04d}.mp3"
-            asyncio.run(tts(say_fix(text, who), mp3, style[p + "voice"], style[p + "rate"], style[p + "pitch"]))
+            asyncio.run(tts(say_fix(text, who), mp3, style[p + "voice"], style[p + "rate"], style[p + "pitch"],
+                            azure=source[style[p + "voice"]]))
             run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-ar", "24000", "-ac", "1",
                  "-c:a", "pcm_s16le", str(wav)])
             wavs.append(wav)
