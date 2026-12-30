@@ -12,5 +12,19 @@
     "version": 1,
     "season": 1,
     "episode": 1
+  },
+  {
+    "slug": "categories-02-said-of-or-in",
+    "title": "Categories · 2 — Said of a Thing, or In a Thing",
+    "description": "With only two questions, Aristotle sorts everything that exists into four groups. Full chapter read, with commentary.",
+    "style": "rohn-study-breath",
+    "file": "categories-02-said-of-or-in.mp3",
+    "bytes": 3363285,
+    "duration": "7:00",
+    "guid": "4c243c74-efdf-41bd-b984-6b8c710cbb83",
+    "published": "2026-12-30T18:49:51+00:00",
+    "version": 1,
+    "season": 1,
+    "episode": 2
   }
 ]

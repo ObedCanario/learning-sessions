@@ -8,7 +8,7 @@
     <atom:link href="https://obedcanario.github.io/learning-sessions/categories/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Aristotle's Categories, read in full in plain English, one chapter per episode, with commentary that breaks each idea down to first principles.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 18:47:22 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 18:49:51 +0000</lastBuildDate>
     <itunes:author>Obed Canario</itunes:author>
     <itunes:owner><itunes:name>Obed Canario</itunes:name></itunes:owner>
     <itunes:image href="https://obedcanario.github.io/learning-sessions/categories/cover.jpg"/>
@@ -16,6 +16,20 @@
     <itunes:category text="Education"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>serial</itunes:type>
+    <item>
+      <title>Categories · 2 — Said of a Thing, or In a Thing</title>
+      <description>With only two questions, Aristotle sorts everything that exists into four groups. Full chapter read, with commentary.</description>
+      <itunes:summary>With only two questions, Aristotle sorts everything that exists into four groups. Full chapter read, with commentary.</itunes:summary>
+      <enclosure url="https://obedcanario.github.io/learning-sessions/categories/episodes/categories-02-said-of-or-in.mp3" length="3363285" type="audio/mpeg"/>
+      <link>https://obedcanario.github.io/learning-sessions/categories/</link>
+      <guid isPermaLink="false">4c243c74-efdf-41bd-b984-6b8c710cbb83</guid>
+      <pubDate>Wed, 30 Dec 2026 18:49:51 +0000</pubDate>
+      <itunes:duration>7:00</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>2</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Categories · 1 — Same Word, Same Meaning?</title>
       <description>Two people can use the same word and mean completely different things. Aristotle opens with three ways that things share a name. Full chapter read, with commentary.</description>
