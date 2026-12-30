@@ -33,12 +33,15 @@ When the user says "album", make or reuse a show. Use seasons for books or parts
 4. Report title, duration, and the feed URL.
 
 ## When the user wants a text kept intact (book read in full + commentary)
+Follow `procedures/book-study.md` (golden sample: Ethics III). It covers turning the book into plain English, analogies,
+commentary, checks, and publishing. Don't redo the Ethics III episodes. In short:
+
 Use `styles/rohn-study.md`. Save the source verbatim to `<show>/sources/<name>.md` with
 `Chapter N: Title` lines. One script per chapter, with front matter
 (`title, slug, season, episode, style, source, chapter, description`). Insert the original text only with
 `{{read a-b}}` (paragraph numbers within the chapter), never by retyping it. Then:
 - `./pod --show s check <scripts...>` must say INTACT for each script, and host FRE should be in
-  the user's target (Aristotle: 60–70).
+  the user's target (Aristotle: host 60–70, reader easier at 72–87).
 - Publish in chapter order so dates and episode numbers line up.
 
 ## When the user sends a hard text or URL to learn ("plain English", "first principles", "MrBeast style")
